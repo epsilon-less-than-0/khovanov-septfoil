@@ -7,3 +7,7 @@
 *.toc
 *.fdb_latexmk
 *.synctex.gz
+# Ignore data outputs
+*.csv
+*.dat
+*.json
