@@ -1,51 +1,33 @@
 %------------------------------------------------------------------------------
-% Beginning of journal.tex
+% Khovanov Homology, Knot Floer Homology, and the (2,7) Torus Knot
+% Kevin Yeh
+%
+% Compile with: pdflatex -> biber -> pdflatex -> pdflatex
+% (For arXiv submission, include the generated .bbl file in the upload.)
 %------------------------------------------------------------------------------
-%
-% AMS-LaTeX version 2 sample file for journals, based on amsart.cls.
-%
-%        ***     DO NOT USE THIS FILE AS A STARTER.      ***
-%        ***  USE THE JOURNAL-SPECIFIC *.TEMPLATE FILE.  ***
-%
-% Replace amsart by the documentclass for the target journal, e.g., tran-l.
-%
 \documentclass{amsart}
-% 1. Load biblatex with the alphabetic style
-\usepackage[backend=biber, style=alphabetic]{biblatex}
 
-% 2. Point to your .bib file
+\usepackage[backend=biber, style=alphabetic]{biblatex}
 \addbibresource{refs.bib}
+
+\usepackage{mathtools}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{url}
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
-\newtheorem{xca}[theorem]{Exercise}
 
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \numberwithin{equation}{section}
 
-%    Absolute value notation
-\newcommand{\abs}[1]{\lvert#1\rvert}
-
-%    Blank box placeholder for figures (to avoid requiring any
-%    particular graphics capabilities for printing this document).
-\newcommand{\blankbox}[2]{%
-  \parbox{\columnwidth}{\centering
-%    Set fboxsep to 0 so that the actual size of the box will match the
-%    given measurements more closely.
-    \setlength{\fboxsep}{0pt}%
-    \fbox{\raisebox{0pt}[#2]{\hspace{#1}}}%
-  }%
-}
-
-\usepackage{listings}
-\usepackage{xcolor}
-
-% Configure styling
 \lstset{
   language=Python,
   basicstyle=\ttfamily\small,
@@ -66,420 +48,428 @@
   breaklines=true
 }
 
-
-\usepackage{mathtools}
-
 \DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HFK}{\widehat{\mathit{HFK}}}
+\newcommand{\Kh}{\mathit{Kh}}
+\newcommand{\Khr}{\widetilde{\mathit{Kh}}}
+\newcommand{\AKh}{\mathit{AKh}}
+\newcommand{\AHI}{\mathit{AHI}}
+
 \begin{document}
 
 \title{Khovanov Homology, Knot Floer Homology, and the (2,7) Torus Knot}
 
-%    Information for first author
 \author{Kevin Yeh}
-%    Address of record for the research reported here
 \address{Mathematics Department,
 Boston College, Chestnut Hill, Massachusetts 02467}
-%    Current address
-% \curraddr{Mathematics Department,
-% Boston College, Chestnut Hill, MA 02467}
 \email{kevin.yeh@bc.edu}
-%    \thanks will become a 1st page footnote.
-% \thanks{The first author was supported in part by NSF Grant \#000000.}
 
-%    Information for second author
-% \author{Author Two}
-% \address{Mathematical Research Section, School of Mathematical Sciences,
-% Australian National University, Canberra ACT 2601, Australia}
-% \email{two@maths.univ.edu.au}
-% \thanks{Support information for the second author.}
+\subjclass[2020]{Primary 57K18; Secondary 57K10, 37E30}
 
-%    General info
-% \subjclass[2020]{Primary 54C40, 14E20; Secondary 46E25, 20C20}
+\keywords{Khovanov homology, knot Floer homology, torus knots, pseudo-Anosov maps, exchangeable braids, branched double covers}
 
-\date{September 25, 2025}
-
-% \date{January 1, 2001 and, in revised form, June 22, 2001.}
+\date{\today}
 
 \dedicatory{This paper is dedicated to Melody, Tor, and Gary.}
 
-% \keywords{Differential geometry, algebraic geometry}
-
 \begin{abstract}
-We prove that Khovanov homology, together with knot Floer homology, both with coefficients in $\mathbb{Z}/2\mathbb{Z}$, detects the $(2,7)$ torus knot, assuming the knot in question has symmetric monodromy. Our proof follows the techniques used in \cite{baldwin2025khovanov}, in which the result is proved for the $(2,5)$ torus knot, while only assuming the knots have identical Khovanov homology. The technique involves combining tools from knot homology theories with classical results on the dynamics of surface homeomorphisms, culminating in reducing the detection question to a problem about mutually braided unknots. As in the aforementioned paper, we employ computer assistance to solve this problem, though our computational requirements are substantially more intensive.
+We prove that Khovanov homology and knot Floer homology, both with coefficients in $\mathbb{Z}/2\mathbb{Z}$, together detect the torus knot $T(2,7)$ among knots whose fibering monodromy is symmetric, that is, commutes up to isotopy with a hyperelliptic involution. Our proof follows the strategy of Baldwin--Hu--Sivek's proof that Khovanov homology detects the cinquefoil $T(2,5)$ \cite{baldwin2025khovanov}: tools from knot homology theories and from the dynamics of surface homeomorphisms reduce the detection question to a computer-assisted problem about mutually braided unknots. The genus-three analogue of this last problem differs genuinely from its genus-two counterpart: the Alexander polynomial test used in \cite{baldwin2025khovanov} does not eliminate all candidate braids, and we complete the argument with two finer obstructions coming from knot Floer homology.
 \end{abstract}
 
 \maketitle
 
-% \section*{This is an unnumbered first-level section head}
-% This is an example of an unnumbered first-level heading.
-
-%% The correct journal style for \specialsection is all uppercase; a known bug
-%% in amsart.cls prevents this, so input must be uppercase until it is fixed.
-%\specialsection*{This is a Special Section Head}
-% \specialsection*{THIS IS A SPECIAL SECTION HEAD}
-% This is an example of a special section head%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\footnote{Here is an example of a footnote. Notice that this footnote
-text is running on so that it can stand as an example of how a footnote
-with separate paragraphs should be written.
-\par
-And here is the beginning of the second paragraph.}%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-.
-
 \section{Introduction} \label{section:intro}
 
-We prove that Khovanov homology, together with knot Floer homology detects the torus knot $T(2,7)$, assuming the fibering monodromy of the knot is \emph{symmetric}, that is, it commutes with a hyperelliptic involution. The following is our main result:
+Following Kronheimer and Mrowka's landmark theorem that Khovanov homology detects the unknot \cite{KronheimerMrowka2011}, a growing list of knots has been shown to be detected by Khovanov homology, including the trefoils \cite{BaldwinSivek2018}, the figure-eight knot \cite{BDLLS2021}, and the cinquefoil $T(2,5)$ \cite{baldwin2025khovanov}. The cinquefoil result of Baldwin, Hu, and Sivek is the first detection result for a knot of genus greater than one.
 
-% In our convention, the
-% $\delta$-grading on reduced Khovanov homology is defined by $\delta = q/2 - h$, where $q$ and $h$ are the quantum and homological gradings, respectively. 
-
-
+In this paper we push the method of \cite{baldwin2025khovanov} to genus three and prove a detection result for the torus knot $T(2,7)$. First, the Birman--Hilden correspondence at the heart of the argument is automatic in genus two, where the hyperelliptic involution is unique and central in the mapping class group, but not in genus three \cite{FarbMargalit2012}; we therefore impose a symmetry hypothesis on the monodromy. Second, the Khovanov homology of $T(2,7)$ alone does not pin down its knot Floer homology (see Remark \ref{remark:52} below), so we assume the knot Floer homology as well. Our main result is the following. Throughout, $\F \coloneqq \mathbb{Z}/2\mathbb{Z}$.
 
 \begin{theorem}\label{theorem:main detection result}
-Suppose $K \subset S^3$ is a knot whose reduced Khovanov homology over $\mathbb{Z}/2\mathbb{Z}$ is
-7-dimensional and is supported in a single positive $\delta$-grading, and suppose
+Suppose $K \subset S^3$ is a knot whose reduced Khovanov homology $\Khr(K;\F)$ is
+$7$-dimensional, and suppose
 \[
-\widehat{HFK}(K) \cong \widehat{HFK}(T(2,7))
+\HFK(K;\F) \cong \HFK(T(2,7);\F)
 \]
-as graded vector spaces over $\mathbb{Z}/2\mathbb{Z}$. Suppose in addition that there exists a hyperelliptic involution $\tau$ such that the fibering monodromy of $K$ commutes with $\tau$. Then $K = T (2,7)$.
+as bigraded vector spaces. Suppose in addition that the fibering monodromy of $K$ is symmetric, i.e., commutes up to isotopy with some hyperelliptic involution. Then $K = T(2,7)$.
 \end{theorem}
 
+Note that the hypotheses of Theorem \ref{theorem:main detection result} make sense: the knot Floer hypothesis implies that $K$ is fibered of genus three (see Lemma \ref{lemma:hfk basic properties}), so it has a well-defined fibering monodromy on a genus-three surface with one boundary component. The symmetry hypothesis is explained in Section \ref{section:pA maps}.
+
+\begin{remark}\label{remark:52}
+The Khovanov hypothesis alone cannot determine $\HFK(K)$. Here the $\delta$-grading on $\Khr$ is defined by $\delta = q/2 - h$, where $q$ and $h$ are the quantum and homological gradings, as in \cite{baldwin2025khovanov}. The knot $5_2$ is alternating with determinant $7$ and signature $-2$, so $\Khr(5_2;\F)$ is $7$-dimensional and supported in the single positive $\delta$-grading $1$, while $\Khr(T(2,7);\F)$ is $7$-dimensional and supported in the $\delta$-grading $3$; and of course $\HFK(5_2) \not\cong \HFK(T(2,7))$--for instance, $5_2$ has genus one. In the genus-two case of \cite{baldwin2025khovanov}, Dowlin's spectral sequence \cite{Dowlin2018} converts the Khovanov hypothesis into the statement $\HFK(K;\mathbb{Q}) \cong \HFK(T(2,5);\mathbb{Q})$. The example of $5_2$ shows that a $7$-dimensional reduced Khovanov homology does not determine the knot Floer homology, which is what our argument requires; we therefore hypothesize the knot Floer homology directly. Whether the refined hypothesis that $\Khr(K;\F)$ is $7$-dimensional and supported in $\delta$-grading exactly $3$ suffices to recover the knot Floer hypothesis via \cite{Dowlin2018} is an interesting question which we do not pursue here.
+\end{remark}
+
+\begin{remark}\label{remark:hypotheses usage}
+The three hypotheses enter the proof in disjoint places, and it may be useful to record where. The knot Floer hypothesis drives Sections \ref{section:floer fixed points} and \ref{section:exchangeable}: it produces the pseudo-Anosov braid $\beta$ and, at the very end, eliminates one residual candidate braid. The symmetry hypothesis is used exactly once, in the Birman--Hilden correspondence (Lemma \ref{lemma:birman-hilden correspondence pA lifts}) within the proof of Theorem \ref{theorem:HFK braid}. The Khovanov hypothesis is used only in Section \ref{section:proof of main theorem}, and only through the count $\dim_\F \Kh(K;\F) = 2 \dim_\F \Khr(K;\F) = 14$.
+\end{remark}
 
 \subsection{Outline}
+Section \ref{section:pA maps} collects background on pseudo-Anosov homeomorphisms and hyperelliptic involutions, and defines the symmetry condition appearing in Theorem \ref{theorem:main detection result}.
 
+Section \ref{section:floer fixed points} proves the first main step, Theorem \ref{theorem:HFK braid}: if $K \neq T(2,7)$ satisfies the knot Floer and symmetry hypotheses, then $K$ is the lift of the braid axis $A$ of a pseudo-Anosov $7$-braid $\beta$ with unknotted closure $B$, under the branched double cover $\Sigma(S^3,B) \cong S^3$. The knot Floer hypothesis shows $K$ is fibered of genus three and strongly quasipositive, and--if not $T(2,7)$--hyperbolic; a theorem of Ni \cite{Ni2022} on the next-to-top Alexander grading then shows the monodromy is freely isotopic to a fixed-point-free pseudo-Anosov map, and the symmetry hypothesis allows a descent to the marked disk through the hyperelliptic quotient, via the Birman--Hilden correspondence. This step builds directly on \cite{baldwin2025khovanov}: there, fixed-point-freeness is established through a symplectic Floer theory computation, and Ni's theorem, which grew out of the ideas of \cite[\S 3]{baldwin2025khovanov}, packages that mechanism in exactly the form we need.
+
+Section \ref{section:exchangeable} proves the computer-assisted second main step, Theorem \ref{theorem:stallings 7-braids theorem}: no braid $\beta$ as produced by Theorem \ref{theorem:HFK braid} is exchangeable, i.e., its axis $A$ is never braided about $B$. Following \cite{baldwin2025khovanov}, exchangeability would force $\beta$ into Stallings form, and an enumeration in Sage \cite{SageMath} reduces the problem to $23$ conjugacy classes of pseudo-Anosov $7$-braids. The fourth-power Alexander polynomial test of \cite{baldwin2025khovanov} eliminates $21$ of these but not the remaining two: one of them, $\beta_2$, passes that test, and indeed the closure of $\beta_2^2$ has the same Alexander polynomial as $T(2,7)$. We close these two cases with two finer obstructions: the closure of $\beta_2^2$ is shown to be non-fibered by a genuine knot Floer homology computation (rank $11$ in its top Alexander grading), and the lift of the braid axis of $\beta_1$ is shown to have knot Floer homology of total rank $17 \neq 7$. This two-mechanism ending is, we believe, the honest content of the statement that the genus-three problem is genuinely different from the genus-two one.
+
+Section \ref{section:proof of main theorem} assembles the proof of Theorem \ref{theorem:main detection result}. The Khovanov hypothesis, through the Stoffregen--Zhang localization inequality for periodic knots \cite{StoffregenZhang2018}, Xie's spectral sequence from annular Khovanov homology to annular instanton homology \cite{Xie2021}, the annular detection results of Xie--Zhang \cite{XieZhang2019}, and the $\mathfrak{sl}_2$ symmetry of annular Khovanov homology \cite{GLW2018}, shows that the axis $A$ is braided about $B$, i.e., that $\beta$ is exchangeable--contradicting Theorem \ref{theorem:stallings 7-braids theorem}.
+
+An appendix records the computational details: the enumeration code, the two residual braids, and the complete computations (including an explicit $17$-crossing diagram of the lift of the axis of $\beta_1$) so that every computation in this paper can be reproduced in seconds from the data printed here.
 
 \subsection{Acknowledgments}
+% TODO: expand acknowledgments (conversations, institutions, funding).
+The author is grateful to his advisor, John Baldwin, for his guidance and support, and to John Baldwin, Ying Hu, and Steven Sivek for making available the Sage code accompanying \cite{baldwin2025khovanov}, which the computations in Section \ref{section:exchangeable} and Appendix \ref{appendix:computations} adapt.
+
+\subsection{Use of large language models}
+% TODO: the verification described below must be carried out before submission,
+% so that this statement is accurate as written.
+Portions of the exposition of this paper were drafted and revised with the assistance of a large language model (Anthropic's Claude), which was also used to prototype and run preliminary versions of the computations reported in Appendix \ref{appendix:computations}. All mathematical statements, computations, and references have been independently verified by the author, who takes sole responsibility for the content of this paper.
 
 \section{Pseudo-Anosov Maps} \label{section:pA maps}
-In this section, we provide a very brief review of some basic facts and terminology related to pseudo-Anosov homeomorphisms of surfaces.
+This section fixes terminology for pseudo-Anosov homeomorphisms; thorough treatments can be found in \cite{FLP2012, FarbMargalit2012}, and our conventions agree with those of \cite[\S 2]{baldwin2025khovanov}.
 
-Suppose 
+Let $\Sigma$ be a compact, orientable surface, possibly with boundary and marked points, and let $h \colon \Sigma \to \Sigma$ be a homeomorphism. By the Nielsen--Thurston classification \cite{Thurston1988}, $h$ is freely isotopic---that is, through isotopies not required to fix $\partial \Sigma$ pointwise---to a homeomorphism $\phi_h$ that is periodic (some power of $\phi_h$ is the identity), reducible ($\phi_h$ preserves a non-empty collection of disjoint, essential, simple closed curves), or pseudo-Anosov. We call $\phi_h$ a \emph{geometric representative} of $h$. Our interest is in the pseudo-Anosov case, and such a map is neither periodic nor reducible.
+
+Recall that $\phi_h$ is \emph{pseudo-Anosov} if there exist a constant $\lambda > 1$ and a pair of transverse, measured, singular foliations $(\mathcal{F}^u, \mu^u)$ and $(\mathcal{F}^s, \mu^s)$ (the \emph{invariant foliations}) with
 \[
-h \colon \Sigma \to \Sigma
+\phi_h(\mathcal{F}^u, \mu^u) = (\mathcal{F}^u, \lambda \mu^u)
+\qquad \text{and} \qquad
+\phi_h(\mathcal{F}^s, \mu^s) = (\mathcal{F}^s, \lambda^{-1} \mu^s),
 \]
-is a homeomorphism of a compact, orientable surface $\Sigma$ with (possibly empty) boundary boundary and/or with marked points. The Nielsen–Thurston classification (\cite{Thurston1988}) states that $h$ is freely isotopic (i.e. not required to be the identity on $\partial \Sigma$) to a homeomorphism $\phi_h$ which is either:
-\begin{itemize}
-    \item periodic, meaning that $\phi_h^n = id$ for some positive integer $n$;
-    \item reducible, meaning that there is a non-empty set $c = {c_1,\dots, c_n}$ of disjoint, essential, simple closed curves in $\Sigma$ such that $\{\phi_h(c_i)\}^{n}_{i =1} = c$; or
-    \item pseudo-Anosov
-\end{itemize}
+where unmarked interior singular points of the foliations have at least $3$ prongs and each boundary component carries some number $n \geq 1$ of prongs.
 
-We call $\phi_h$ a \emph{geometric representative} of $h$. We will focus on the case in which $\phi_h$ is pseudo-Anosov. In this case it is known that it is neither periodic nor reducible.
-% There is an analogous classification for homeomorphisms of marked or punctured surfaces.
-
-% We clarify that in the definition of reducible, a simple closed curve is essential if it neither
-% bounds a disk with one or fewer markings/punctures nor cobounds an annulus with a
-% boundary component of the surface. 
-
-The map $\phi_h$ is \emph{pseudo-Anosov} if there exists a constant $\lambda > 1$ and a pair of transverse, measured, singular foliations $(\mathcal{F}_u, \mu_u)$ and $(\mathcal{F}_s, \mu_s)$ (collectively termed \emph{invariant foliations}) such that:
-\begin{itemize}
-    \item $\phi_h(\mathcal{F}_u, \mu_u) = (F_u, \lambda_{\mu_u})$
-    \item $\phi_h(\mathcal{F}_s, \mu_s) = (F_s, \lambda^{-1}_{\mu_s})$
-\end{itemize}
-
-and such that the singularity types are subject to certain constraints: non-marked interior singular points have at least 3 prongs, and boundary components
-consist of some number $k \geq 1$ of 1-pronged singularities, which we often think of collectively as a ``$k$-pronged boundary".
-
-The number $\lambda$ is called the \emph{dilatation} of the pseudo-Anosov $\psi$, and is an object of interest in its own right. Roughly speaking, $\lambda$ describes how much $\phi_h$ ``stretches" the invariant foliations.
-
-Suppose $\Sigma$ has exactly one boundary component. If $\mathcal{F}_s$ and $\mathcal{F}_u$ meet $\partial \Sigma$ in $n \geq 2$ prongs, then $\phi_h$ extends naturally to a pseudo-Anosov homeomorphism
+Suppose $\Sigma$ has exactly one boundary component. If the invariant foliations meet $\partial \Sigma$ in $n \geq 2$ prongs, then $\phi_h$ extends to a pseudo-Anosov homeomorphism
 \[
 \hat{\phi}_h\colon  \hat{\Sigma} \to \hat{\Sigma}
 \]
-of the closed surface $\hat{\Sigma}$ obtained from $\Sigma$ by capping off the boundary with a disk. Moreover, the invariant foliations of $\phi_h$ extend to stable and unstable foliations $\hat{\mathcal{F}}_s$ and $\hat{\mathcal{F}}_u$ for $\hat{\phi}_h$ in
-which the $n$-prongs on $\partial \Sigma$ extend to $n$-prongs meeting at a singularity $p$ in the capping disk (except that $p$ is a smooth point when $n = 2$). Note that $p$ is a fixed point of $\hat{\phi}_h$.
+of the closed surface $\hat{\Sigma}$ obtained by capping off $\partial \Sigma$ with a disk. The invariant foliations extend as well, with the $n$ boundary prongs closing up into an $n$-pronged singularity $p$ in the capping disk (a regular point when $n = 2$); in particular, $p$ is a fixed point of $\hat{\phi}_h$.
 
-Suppose still that $\Sigma$ has a single boundary component. One dynamical aspect of $\phi_h$ which will be important is the \emph{fractional Dehn twist coefficient} $c(h)$. Roughly, $c(h)$ measures how the geometric representative $\phi_h$ behaves near $\partial \Sigma$. When $\phi_h$ is pseudo-Anosov, we use the definition $c(h) := n + m/k$, where h acts as n full twists near $\partial \Sigma$; the invariant foliations of $\phi_h$ have $k$ singular points on $\partial \Sigma$; and $\phi$ acts as a $m/k$ rotation on the cyclically-ordered set of singular points on $\partial \Sigma$. Note that when the invariant foliations of $\phi_h$ have a single prong on $\partial \Sigma$, we have $c(h) \in \mathbb{Z}$, since there is no ``fractional part." Conversely, if $c(h) \in \mathbb{Z}$ then we can conclude that $\phi$ does not rotate the boundary singularity. 
+A \emph{hyperelliptic involution} is an order-two element of $\Mod(\hat{\Sigma}_g)$ that acts by $-I$ on $H_1(\hat{\Sigma}_g ; \mathbb{Z})$, where $\hat{\Sigma}_g$ denotes the closed orientable surface of genus $g$. It is well known that for $g = 2$ the hyperelliptic involution is unique and generates the center of $\Mod(\hat{\Sigma}_2)$; in particular, every mapping class of the closed genus-two surface has a representative commuting with the hyperelliptic involution \cite{FarbMargalit2012}. For $g\geq 3$ this fails: hyperelliptic involutions are no longer unique, are not central, and a general mapping class need not commute with any of them.
 
-A \emph{hyperelliptic involution} is an order-two element of $\Mod(\Sigma_g)$ that acts by $-I$ on $H_1(\Sigma_g ; \mathbb{Z})$. It is well-known that for $g = 2$, there is a unique hyperelliptic involution. Furthermore, every homeomorphism of the closed genus-two surface is isotopic to some homeomoprhism that commutes with this unique hyperelliptic involution. For $g\geq 3$, this uniqueness fails, and commutativity can fail as well. We will mostly restrict our attention to pseudo-Anosov homeomorphisms $\phi$ on the genus three surface which are isotopic to some map that commutes with \emph{some} hyperelliptic involution on the closed genus three surface. We will call such maps \emph{symmetric}. In general, we will also extend this terminology to maps on a surface with possibly non-empty boundary. 
+\begin{definition}\label{definition:symmetric}
+A mapping class $\phi$ of the closed surface $\hat{\Sigma}_g$ is \emph{symmetric} if it commutes in $\Mod(\hat{\Sigma}_g)$ with some hyperelliptic involution. If $\Sigma$ has one boundary component and $h \colon \Sigma \to \Sigma$ is a homeomorphism, we say $h$ is \emph{symmetric} if the induced mapping class on the closed surface $\hat{\Sigma}$ obtained by capping off $\partial\Sigma$ is symmetric.
+\end{definition}
 
-\section{Floer homology and fixed points}
-The purpose of this section is to present some information that will be needed to prove the following Theorem:
+In this language, the hypothesis of Theorem \ref{theorem:main detection result} is that the fibering monodromy of $K$, a homeomorphism of a genus-three surface with one boundary component, is symmetric.
+
+\section{Floer homology and fixed points}\label{section:floer fixed points}
+The purpose of this section is to prove the following theorem.
 
 \begin{theorem}\label{theorem:HFK braid}
 Let $K \neq T(2,7)$ be a knot in $S^3$ such that
 \[
-\widehat{HFK}(K) \cong \widehat{HFK}(T(2,7)
+\HFK(K;\F) \cong \HFK(T(2,7);\F)
 \]
-as bigraded vector spaces, and suppose the fibering monodromy $h \colon \Sigma \to \Sigma$ of $K$ is symmetric. Then there exists a pseudo-Anosov 7-braid $\beta$ whose closure $B = \hat{\beta}$ is an unknot with braid axis $A$, such that $K$ is the lift of $A$ in the branched double cover $\Sigma(S^3, B) \cong S^3$. In particular, $K$ is a doubly-periodic knot with unknotted quotient $A$ and axis $B$.
+as bigraded vector spaces, and suppose the fibering monodromy $h \colon S \to S$ of $K$ is symmetric. Then there exists a pseudo-Anosov 7-braid $\beta$ whose closure $B = \hat{\beta}$ is an unknot with braid axis $A$, such that $K$ is the lift of $A$ in the branched double cover $\Sigma(S^3, B) \cong S^3$. In particular, $K$ is a doubly-periodic knot with unknotted quotient $A$ and unknotted axis $B$, and $\mathrm{lk}(A,B) = 7$.
 \end{theorem}
 
-Most of these facts concern information on the monodromy given by knot Floer homology.
-
-It is well-known from the work of Ozv\'{a}th and Szab\'{o} \cite{OS-genus} that knot Floer homology detects fiberedness and the genus of the knot, and that this information is contained in the top Alexander grading. The work of Ni and Yi \cite{Ni2022} shows that for a fibered knot, the second-to-top Alexander grading also contains information on the monodromy, specifically regarding the number of fixed points:
-
-\begin{theorem}[\cite{Ni2022} Theorem 1.2] \label{theorem:Ni fixed points}
-Let $Y$ be a closed, oriented 3–manifold, and $K \subset Y$ be a fibered knot with fiber $F$ and monodromy $\varphi$. If 
+We first record the basic consequences of the knot Floer hypothesis. Recall that $\HFK(T(2,7);\F)$ has rank one in each bigrading
 \[
-rank \widehat{HFK}(Y,K,[F], g(F)-1; \mathbb{F}) = r
+(a, m) \in \{(3,0),\ (2,-1),\ (1,-2),\ (0,-3),\ (-1,-4),\ (-2,-5),\ (-3,-6)\},
 \]
-then $\varphi$ is freely isotopic to a diffeomorphism with at most $r - 1$ fixed points.
-\end{theorem}
+where $a$ and $m$ denote the Alexander and Maslov gradings, and vanishes otherwise.
 
-Particular to our case, this implies that a knot $K$ with the same knot Fleor homology as that of $T(2,7)$ necessarily must have no fixed points.
-
-
-The following Lemma establishes that if there were a knot $K$ with identical Alexander polynomial to that of $T(2,n)$ (in particular this would be the case if the knot Floer homologies were identical), and if one assumes $K \neq T(2,n)$, then $K$ must be hyperbolic. The argument follows almost identically to that of Lemma 3.2 of \cite{baldwin2025khovanov}, where the analogous fact is proved specifically for $T(2,5)$.
-
-\begin{lemma} \label{lemma:can't be satellite must be hyperbolic}
-Let $K\subset S^3$ be a fibered knot with Alexander polynomial identical to that of the torus knot $T(2,n)$, that is:
+\begin{lemma}\label{lemma:hfk basic properties}
+Suppose $K \subset S^3$ satisfies $\HFK(K;\F) \cong \HFK(T(2,7);\F)$ as bigraded vector spaces. Then $K$ is fibered of Seifert genus $3$, strongly quasipositive, and
 \[
-\Delta_K(t) = \Delta_{T(2,n)}(t) = t^{n-1} - t^{n-2} + t^{n-3} - \cdots  + +t^2 - t + 1
+\Delta_K(t) = t^3 - t^2 + t - 1 + t^{-1} - t^{-2} + t^{-3}.
 \]
-(up to a factor of some integer power of $t$). Then either $K = T (2, n)$ or K is hyperbolic.
 \end{lemma}
 \begin{proof}
-Since $K$ is fibered, the Alexander polynomial tells us that $K$ has genus 
-\[
-g(K) = g(T(2,n))= \frac{n-1}{2}
-\]
-We know that $K$ is either a torus knot, a satellite knot, or hyperbolic (\cite{Thurston1988}). The only genus-$\frac{n-1}{2}$ torus knots are $T (2, \pm n)$. Thus it suffices to prove that $K$ is not a satellite. Suppose for a contradiction that $K = P (C)$ is a nontrivial satellite knot. By ``nontrivial," we mean that the pattern $P \subset  S^1\times D^2$ is not isotopic to the core $S^1\times {0}$, and the companion $C \subset S^3$ is not the unknot. Since $K$ is fibered, the pattern $P$ has winding number $w \geq 1$, and both $C$ and the satellite $P(U)$ are fibered [\cite{BurdeZieschang2003}, Corollary 4.15, Proposition 5.5]. The Alexander polynomials of these knots are related by
-\[
-\Delta_K (t) = \Delta_P (U)(t) \cdot \Delta_C (t^w),
-\]
-and $\Delta_C (t^w)$ is a nontrivial polynomial with degree $w \cdot g(C) \geq 1$. Since $\Delta_K (t)$ is irreducible, we must then have $\Delta_P (U )(t) = 1$. But since $P (U )$ is also fibered, this can only happen if it has genus zero, meaning that $P (U )$ is the unknot. We now have $\Delta_K (t) = \Delta_C (t^w)$, which then forces $w = 1$. Since $P$ has winding number
-one and $P (U )$ is the unknot, a result of Hirasawa, Murasugi, and Silver (\cite{HirasawaMurasugiSilver2008} Corollary 1) says that $K = P (C)$ can only be fibered if $P$ is isotopic to the core $S1 \times \{0\} \subset S1 \times D2$. But this is a contradiction, so $K$ must not be a satellite after all.
+Since knot Floer homology detects genus \cite{OS-genus}, and $\HFK(K;\F)$ is supported in Alexander gradings $|a| \leq 3$ with $\HFK(K, 3;\F) \neq 0$, we have $g(K) = 3$. Since knot Floer homology detects fiberedness \cite{Ni2007} (see also \cite{Juhasz2008}) and $\rank \HFK(K, 3;\F) = 1$, the knot $K$ is fibered. The Alexander polynomial is the graded Euler characteristic of $\HFK(K;\F)$, which gives the displayed formula. Finally, the Maslov grading-$0$ summand of $\HFK(K;\F)$ is supported in Alexander grading $3$, which implies $\tau(K) = 3 = g(K)$ (cf.\ \cite[Lemma 3.4]{baldwin2025khovanov}); since $K$ is fibered, Hedden's theorem below implies that $K$ is strongly quasipositive.
 \end{proof}
 
-
-The following result due to Hedden allows us to further cut down the search of our hypothetical knot $K$ to among the strongly quasipositive knots:
-
-\begin{theorem}[\cite{Hedden2010} Theorem 1.2]\label{theorem:hedden stronglyquasipositive}
-Let K be a fibered knot in $S^3$. Then $\tau(K) = g_4(K) = g(K)$ if and only if K is strongly quasipositive.
+\begin{theorem}[{\cite[Theorem 1.2]{Hedden2010}}]\label{theorem:hedden stronglyquasipositive}
+Let $K$ be a fibered knot in $S^3$. Then $\tau(K) = g_4(K) = g(K)$ if and only if $K$ is strongly quasipositive.
 \end{theorem}
 
-Since 
+The next input concerns fixed points of the monodromy. The work of Ni \cite{Ni2022} shows that, for a hyperbolic fibered knot, the rank of knot Floer homology in its next-to-top Alexander grading bounds the number of fixed points of a pseudo-Anosov representative of the monodromy; see also Ghiggini--Spano \cite{GhigginiSpano} for a closely related result identifying this group with a fixed-point Floer homology of the monodromy.
+
+\begin{theorem}[{\cite[Theorem 1.1]{Ni2022}}] \label{theorem:Ni fixed points}
+Let $Y$ be a closed, oriented 3--manifold, and $K \subset Y$ be a hyperbolic fibered knot with fiber $F$ and monodromy $\varphi$. If
 \[
-\tau(K) = g_4(K) = g(K) = 3,
+\rank \HFK(Y,K,[F], g(F)-1) = r,
 \]
-$K$ must be strongly quasipositive.
+then $\varphi$ is freely isotopic to a pseudo-Anosov map with at most $r - 1$ fixed points.
+\end{theorem}
 
-For such a knot, we know that there must be at least two prongs on the boundary, and thus the fractional Dehn twist coefficients must be less than $1$:
+\begin{corollary}\label{corollary:no fixed points}
+Suppose $K \subset S^3$ is hyperbolic with $\HFK(K;\F) \cong \HFK(T(2,7);\F)$, let $(S,h)$ be the open book determined by its fibration, and let $\phi_h$ be a pseudo-Anosov representative of the free isotopy class of $h$. Then $\phi_h$ has no fixed points.
+\end{corollary}
+\begin{proof}
+By Lemma \ref{lemma:hfk basic properties}, $K$ is fibered with $g(K) = 3$, so the group in Theorem \ref{theorem:Ni fixed points} is the summand of $\HFK(K)$ in Alexander grading $g(K) - 1 = 2$. By hypothesis this summand is one-dimensional over $\F$, so it has rank at most one over $\mathbb{Z}$ as well, and Theorem \ref{theorem:Ni fixed points} provides a pseudo-Anosov map, freely isotopic to $h$, with no fixed points. Pseudo-Anosov representatives of a given free isotopy class are unique up to conjugation by homeomorphisms isotopic to the identity \cite[Theorem 12.5]{FLP2012}, and conjugate maps have the same number of fixed points, so $\phi_h$ has no fixed points.
+\end{proof}
 
-\begin{lemma}[\cite{baldwin2025khovanov} Lemma 3.3] \label{lemma:cinquefoil lemma 3.3}
+The following lemma shows that a hypothetical knot as in Theorem \ref{theorem:HFK braid} must be hyperbolic. The argument follows \cite[Lemma 3.2]{baldwin2025khovanov}, where the analogous fact is proved for $T(2,5)$; at genus three one additional torus knot must be excluded.
+
+\begin{lemma} \label{lemma:can't be satellite must be hyperbolic}
+Let $K\subset S^3$ be a fibered knot with
+\[
+\Delta_K(t) = t^{3} - t^{2} + t - 1 + t^{-1} - t^{-2} + t^{-3}.
+\]
+Then either $K \in \{T(2,7),\ T(2,-7)\}$ or $K$ is hyperbolic.
+\end{lemma}
+\begin{proof}
+Since $K$ is fibered, $g(K) = \deg \Delta_K = 3$, and $K$ is a torus knot, a satellite knot, or hyperbolic. The torus knots of genus three are $T(2,\pm 7)$ and $T(3,\pm 4)$, since $g(T(p,q)) = (|p|-1)(|q|-1)/2$; as
+\[
+\Delta_{T(3,\pm 4)}(t) = t^{3} - t^{2} + 1 - t^{-2} + t^{-3} \neq \Delta_K(t),
+\]
+the torus case gives $K = T(2,\pm 7)$. For the satellite case, note that $t^3\Delta_K(t) = \Phi_{14}(t)$ is irreducible, and the argument of \cite[Lemma 3.2]{baldwin2025khovanov}---which uses only the fiberedness of $K$, the irreducibility of $\Delta_K$, the fact that $\Delta_K$ is supported in consecutive powers of $t$, and \cite[Corollary 1]{HirasawaMurasugiSilver2008}---applies verbatim to show that $K$ is not a nontrivial satellite.
+\end{proof}
+
+For a hyperbolic, fibered, strongly quasipositive knot, the boundary behavior of the pseudo-Anosov representative is constrained:
+
+\begin{lemma}[{see \cite[Lemma 3.3]{baldwin2025khovanov}}] \label{lemma:cinquefoil lemma 3.3}
 Let $K \subset S^3$ be a hyperbolic, fibered, strongly quasipositive knot with associated open book $(S, h)$. Then $h$ is freely isotopic to a pseudo-Anosov homeomorphism
 \[
-\phi_h : S \to S
+\phi_h \colon S \to S
 \]
-whose stable foliation has $n \geq 2$ prongs on $\partial S$, and $h$ has fractional Dehn twist coefficient
-$c(h) = 1/n$.
+whose invariant foliations have $n \geq 2$ prongs on $\partial S$.
 \end{lemma}
 
-Finally, a Lemma from \cite{baldwin2025khovanov} that under the quotient of the action of the hyperelliptic involution, a pseudo-Anosov on the closed genus-$g$ surface is a lift of a pseudo-Anosov on the marked sphere, and the invariant foliations lift to invariant foliations:
+Finally, we need the Birman--Hilden correspondence: under the quotient by a hyperelliptic involution, a symmetric pseudo-Anosov map of a closed surface is a lift of a pseudo-Anosov map of a marked sphere, with corresponding invariant foliations.
 
-\begin{lemma}[\cite{baldwin2025khovanov} Lemma 3.7]\label{lemma:birman-hilden correspondence pA lifts}
-Let $\phi: \hat{\Sigma} \to \hat{\Sigma}$ be a pseudo-Anosov map of a closed genus-$g$ surface $\hat{\Sigma}$. Suppose $\phi$ is symmetric. Then there exists a branched double covering
+\begin{lemma}[{cf.\ \cite[Lemma 3.7]{baldwin2025khovanov}}]\label{lemma:birman-hilden correspondence pA lifts}
+Let $\phi\colon \hat{\Sigma} \to \hat{\Sigma}$ be a pseudo-Anosov map of a closed genus-$g$ surface $\hat{\Sigma}$, and suppose $\phi$ is symmetric. Then there exists a branched double covering
 \[
-\pi \colon  \Sigma \to  S^2,
+\pi \colon  \hat{\Sigma} \to  S^2,
 \]
-branched along $2g+2$ points $q_1, . . . , q_{2g+2} \in S^2$, such that $\phi$ is a lift of a pseudo-Anosov map
+branched along $2g+2$ points $q_1, \dots, q_{2g+2} \in S^2$, such that $\phi$ is a lift of a pseudo-Anosov map
 \[
-b \colon (S^2, q_1, . . . , q_{2g+2}) \to (S^2, q_1, . . . , q_{2g+2})
+b \colon (S^2, q_1, \dots, q_{2g+2}) \to (S^2, q_1, \dots, q_{2g+2})
 \]
-of the marked sphere, and the invariant foliations of $\phi$ are lifts of those of $b$.  
+of the marked sphere, and the invariant foliations of $\phi$ are lifts of those of $b$.
 \end{lemma}
 
-Note in \cite{baldwin2025khovanov}, this Lemma is shown for $g = 2$, in which case the symmetry of $\phi$ need not be assumed as all maps on the genus two surface commute with $\pi$. For $g\geq 2$, once the commutativity is assumed, the argument will work identically.
-% \begin{proof}
-% By assumption, $\phi$ is isotopic to a map $\phi_0$ such that 
-% \[
-% \phi_0 \tau = \tau \phi_0
-% \] 
-% where $\tau$ is the hyperelliptic involution on $\Sigma_g$ as defined in Section \ref{section:intro}. Let $\pi$ be the quotient map under the action of $\pi$. Then
-% \[
-% \pi \colon  \hat{\Sigma} \to S^2
-% \]
-% is a branched double covering, branched along $2g+2$ points $q_1, . . . , q_{2g+2} \in S^2$. Let $p_1, \dots, p_{2g+2}$ be the preimages of these branch points:
-% \[
-% p_i \coloneqq \pi^{-1}(q_i).
-% \]
+In \cite{baldwin2025khovanov} this lemma is proved for $g = 2$, where the symmetry of $\phi$ need not be assumed since every mapping class of the closed genus-two surface commutes with the (unique, central) hyperelliptic involution. For $g \geq 3$, once commutativity with some hyperelliptic involution $\tau$ is assumed, the argument applies verbatim with $\pi$ taken to be the quotient by $\tau$.
 
-% The commutativity $\phi_0 \tau = \tau \phi_0$ implies that $\phi_0$ is in fact a map
-% \[
-% \phi_0 \colon (\hat{\Sigma}, p_1,\dots, p_{2g+2}) \to (\hat{\Sigma}, p_1, . . . , p_{2g+2})
-% \]
-% of the marked genus-$g$ surface, and is a lift of a map
-% \[
-% b_0 \colon (S^2, q_1, . . . , q_{2g+2}) \to (S^2, q_1, . . . , q_{2g+2})
-% \]
-% of the marked sphere, under the covering map $\pi$. 
+\begin{proof}[Proof of Theorem \ref{theorem:HFK braid}]
+Suppose $K$ satisfies the hypotheses of the theorem. By Lemma \ref{lemma:hfk basic properties}, $K$ is a genus-three, fibered, strongly quasipositive knot with
+$\Delta_K(t) = t^{3} - t^{2} + t - 1 + t^{-1} - t^{-2} + t^{-3}$. By Lemma \ref{lemma:can't be satellite must be hyperbolic}, $K$ is $T(2,\pm 7)$ or hyperbolic. The hypothesis excludes $K = T(2,7)$; and $K \neq T(2,-7)$, since $\HFK(T(2,-7);\F)$ is supported in Maslov gradings $0$ through $6$ whereas $\HFK(T(2,7);\F)$ is supported in Maslov gradings $-6$ through $0$. So $K$ is hyperbolic.
 
-% We show below that since $\phi_0$ is freely isotopic to
-% a pseudo-Anosov map, so is the restriction of $b_0$ to the punctured sphere $S2 \setminus \{q1, . . . , q_{2g+2}\}$.
-% \end{proof}
+Let $(S,h)$ be the open book determined by the fibration of $K$, where $S$ is a genus-three surface with one boundary component. By Lemma \ref{lemma:cinquefoil lemma 3.3}, $h$ is freely isotopic to a pseudo-Anosov map $\phi_h$ whose invariant foliations have $n \geq 2$ prongs on $\partial S$. By Corollary \ref{corollary:no fixed points}, $\phi_h$ has no fixed points.
 
-
-Now we are ready for the proof of Theorem \ref{theorem:HFK braid}:
-
-\begin{proof}[proof of Theorem \ref{theorem:HFK braid}]
-Suppose $K$ satisfies the hypotheses of the theorem. Then, by Theorem \ref{theorem:hedden stronglyquasipositive}, $K$ is a genus two, fibered, strongly quasipositive knot. By Lemma \ref{lemma:can't be satellite must be hyperbolic}, $K$ is hyperbolic. By Lemma \ref{lemma:cinquefoil lemma 3.3}, $h$ is then freely isotopic to a pseudo-Anosov map $\phi_h$ whose invariant foliations have $n \geq 2$ prongs on $\partial S$. Since the invariant foliations of $\phi_h$ have more than one boundary prong, by our discussion in Section \ref{section:pA maps}, $\phi_h$ extends naturally to a pseudo-Anosov homeomorphism
+Since $n \geq 2$, our discussion in Section \ref{section:pA maps} shows that $\phi_h$ extends to a pseudo-Anosov homeomorphism
 \[
-\hat{\phi}_h \colon \hat{\Sigma} \to \hat{\Sigma}
+\hat{\phi}_h \colon \hat{S} \to \hat{S}
 \]
-of the closed genus-2 surface $\hat{\Sigma}$ obtained from $\hat{\Sigma}$ by capping off its boundary with a disk. The invariant foliations for $\phi_h$ extend to invariant foliations for $\hat{\phi}_h$ in which the $n$ boundary prongs extend to an $n$-pronged singularity (or smooth point if $n = 2$) $p$ in the disk, which is fixed by $\hat{\phi}_h$. It follows from Theorem \ref{theorem:Ni fixed points} that $p$ is the only fixed point of $\hat{\psi}$. By Lemma \ref{lemma:birman-hilden correspondence pA lifts}, there exists a branched double covering
+of the closed genus-three surface $\hat{S}$ obtained from $S$ by capping off its boundary with a disk. The invariant foliations of $\phi_h$ extend to invariant foliations for $\hat{\phi}_h$ in which the $n$ boundary prongs extend to an $n$-pronged singularity (a regular point if $n = 2$) at a point $p$ in the capping disk, which is fixed by $\hat{\phi}_h$. Since $\phi_h$ has no fixed points, $p$ is the unique fixed point of $\hat{\phi}_h$.
+
+The mapping class of $\hat{\phi}_h$ is that induced by $h$ under capping, which is symmetric by hypothesis. By Lemma \ref{lemma:birman-hilden correspondence pA lifts}, there exists a branched double covering
 \[
-\pi \colon  \hat{\Sigma} \to S^2
+\pi \colon  \hat{S} \to S^2,
 \]
-of the sphere along eight points $q_1, . . . , q_8$ such that $\hat{\phi}_h$ is the lift of a pseudo-Anosov map
+branched along eight points $q_1, \dots, q_8$, such that $\hat{\phi}_h$ is the lift of a pseudo-Anosov map
 \[
-b \colon (S^2, q_1, . . . , q_8) \to (S^2, q_1, . . . , q_6)
+b \colon (S^2, q_1, \dots, q_8) \to (S^2, q_1, \dots, q_8)
 \]
 of the marked sphere. Let
 \[
-\tau \colon \hat{\Sigma} \to \hat{\Sigma}
+\tau \colon \hat{S} \to \hat{S}
 \]
-be the associated covering involution, i.e., the hyperelliptic involution, and note that by assumption $\tau \circ \hat{\psi}= \hat{\psi} \circ \tau$. Moreover, the fixed points
-of $\tau$ are precisely the preimages $p_1, . . . , p_8$, where 
+be the covering involution, a hyperelliptic involution, and note that $\tau \circ \hat{\phi}_h = \hat{\phi}_h \circ \tau$. The fixed points of $\tau$ are precisely the preimages $p_1, \dots, p_8$ of the branch points,
 \[
-p_i \coloneqq \pi^{-1}(q_i)
+p_i \coloneqq \pi^{-1}(q_i).
 \]
-We claim that the fixed point $p$ of $\hat{\psi}$ is one of these $p_i$; that is, 
+We claim that the fixed point $p$ of $\hat{\phi}_h$ is one of these $p_i$; that is,
 \begin{equation}\label{equation:tau(p)=p}
-   \tau(p) = p 
+   \tau(p) = p.
 \end{equation}
-To see this, we note that
+To see this, note that
 \[
-\hat{\phi}_h(\tau(p)) = \tau(\hat{\phi}_h(p)) = \tau(p).
+\hat{\phi}_h(\tau(p)) = \tau(\hat{\phi}_h(p)) = \tau(p),
 \]
-That is, $\tau (p)$ is also a fixed point of $\hat{\phi}_h$. Since $\phi_h$ has only one fixed point, \ref{equation:tau(p)=p} follows.
+so $\tau (p)$ is also a fixed point of $\hat{\phi}_h$. Since $p$ is the unique fixed point of $\hat{\phi}_h$, equation \eqref{equation:tau(p)=p} follows, and hence $p$ is a fixed point of $\tau$, i.e., $p \in \{p_1, \dots, p_8\}$.
 
-Without loss of generality, let us suppose $p = p_8$. Then $\pi$ restricts to a branched double covering of punctured surfaces
+Without loss of generality, suppose $p = p_8$. From here we conclude exactly as in the proof of \cite[Theorem 3.1]{baldwin2025khovanov}, with eight branch points in place of six. Deleting $p_8$ and $q_8$ and passing to the compact surfaces, $\pi$ induces a branched double covering
 \[
-\pi' = \hat{\Sigma}\setminus \{p_8\} \to S^2 \setminus \{q_8\}
+\pi' \colon S \to D^2
 \]
-We will view these punctured surfaces as the interiors of $\Sigma$ and $D^2$. Let us then extend $\pi'$ to a branched double covering between compact surfaces,
-\[
-\pi' \colon \Sigma \to S^2,
-\]
-branched along the seven marked points $q_1, . . . , q_7$. The extension of
-\[
-\hat{\psi}|_{\hat{S}\setminus \{p_8\}} \cong int(S)
-\]
-to $S$ is freely isotopic to $h$. It follows that $h$ is isotopic to the lift under $\pi'$ of a homeomorphism
-\[
-\beta \colon (D^2, q_1, \dots ,q_7) \to (D^2, q_1, \dots , q_7)
-\]
-of the marked disk which is the identity on $\partial D^2$, where $\beta$ is freely isotopic to the extension of
-\[
-b|_{S^2 \setminus \{q_7\}} \cong int(D^2)
-\]
-to $D^2$. In what follows, we will think of $\beta$ as a homeomorphism of this marked disk and as a 7-braid, interchangeably.
-
-This map specifies an open book decomposition $(D^2, \beta)$ of $S^3$ with unknotted binding $A$.
-
-In this open book decomposition, the points $q_1, . . . , q_7$ sweep out the closure
-\[
-B = \hat{\beta} \subset S^3
-\]
-of the 7-braid $\beta$, with axis $A$.
-
-The covering map $\pi'$ extends to a branched double covering from the open book decomposition specified by $(\Sigma, h)$ to the open book decomposition specified by $(D^2, \beta)$, in which the branch set is the braid closure $B$. Precisely, this extension is defined by
+branched along the seven marked points $q_1, \dots, q_7$, and $h$ is isotopic to the lift under $\pi'$ of a homeomorphism $\beta$ of the marked disk $(D^2, q_1, \dots, q_7)$ which is the identity on $\partial D^2$ and is freely isotopic to the pseudo-Anosov extension of $b|_{S^2 \setminus \{q_8\}}$. We regard $\beta$ interchangeably as such a homeomorphism and as a $7$-braid. The pair $(D^2, \beta)$ is an open book decomposition of $S^3$ whose binding $A$ is an unknot, and in it the marked points sweep out the closure $B = \hat{\beta}$ of $\beta$, a closed braid with axis $A$; in particular $\mathrm{lk}(A,B) = 7$. The covering $\pi'$ extends to a branched double covering of open books
 \begin{equation}\label{equation:branched double cover}
-    \pi'  \times  id \colon M_h \to M_\beta ,
+    \pi'  \times  \mathrm{id} \colon M_h \to M_\beta
 \end{equation}
-where $M_h \cong S^3$ is the manifold associated to the open book $(S, h)$, given by
-\[
-M_h \colon (S \times [0,1])/ \sim,
-\]
-where $\sim$ is the relation defined by
-\[
-(x, 0) \sim (h(x) , 1) \quad \text{for } x \in S
-\]
-\[
-(x,t) \sim (x,s) \quad \text{for } x \in \partial S \quad \text{and }s,t \in [0,1]
-\]
-and likewise for $M_\beta \cong S^3$. Since
-$M_h \cong \Sigma(S^3, B) \cong S^3$, it follows that $B$ is an unknot \cite{Waldhausen1969}. Finally, the binding
-\[
-K = (\partial S \times \{0\})/ \sim
-\]
-of $(S,h)$ is the lift of the binding
-\[
-A = (\partial D^2 \times  \{0\})/ \sim
-\]
-of $(D^2, \beta)$ (and braid axis of $\beta$) under the branched double covering (\ref{equation:branched double cover}).
+carrying the open book $(S,h)$ of $M_h \cong S^3$ to the open book $(D^2, \beta)$ of $M_\beta \cong S^3$, branched along the braid closure $B$, and carrying the binding $K$ of $(S,h)$ to the binding $A$ of $(D^2,\beta)$, the braid axis. Thus $M_h \cong \Sigma(S^3, B)$, so $B$ is an unknot \cite{Waldhausen1969}, and $K$ is the lift of $A$ under \eqref{equation:branched double cover}. This completes the proof.
 \end{proof}
 
-\section{Exchangeable braids and computations}
+\section{Exchangeable braids and computations}\label{section:exchangeable}
 
+Recall that a braid $\beta$ with unknotted closure $B$ and axis $A$ is \emph{exchangeable} if $A$ and $B$ are \emph{mutually braided}: not only is $B$ braided with respect to $A$, but $A$ can also be isotoped in the complement of $B$ to be braided with respect to $B$ \cite{Morton1985}. The goal of this section is the following theorem, whose proof is computer-assisted.
 
 \begin{theorem}\label{theorem:stallings 7-braids theorem}
-Let $\beta$ be a pseudo-Anosov 7-braid with unknotted closure. Let $K$ be the lift of the braid axis in the branched double cover $\Sigma(S^3,\hat{\beta}) \cong S^3$. If $K$ is strongly quasipositive with Alexander polynomial
+Let $\beta$ be a pseudo-Anosov $7$-braid whose closure $B = \hat{\beta}$ is an unknot, and let $K$ be the lift of the braid axis in the branched double cover $\Sigma(S^3,B) \cong S^3$. If
 \[
-\Delta(t) = t^3 - t^2 +t -1 +t^{-1} -t^{-2} + t^{-3}
+\HFK(K;\F) \cong \HFK(T(2,7);\F)
 \]
-
-then $\beta$ is either not exchangeable or one of the following two braids:
-
+as bigraded vector spaces, then $\beta$ is not exchangeable.
 \end{theorem}
 
-\begin{lemma}[\cite{baldwin2025khovanov} Lemma 4.2] \label{lemma:cinquefoil 4.2}
+\begin{remark}
+The genus-two analogue \cite[Theorem 4.1]{baldwin2025khovanov} reaches the same conclusion from the Alexander polynomial of $K$ alone. At genus three this is no longer possible by the same means: as we will see, two candidate braids survive the Alexander polynomial test used there, and one of them ($\beta_1$ below) is eliminated in our proof only through the full knot Floer homology of $K$.
+\end{remark}
+
+We will use two lemmas from \cite{baldwin2025khovanov}. The first, an application of work of Morton \cite{Morton1985} together with the strong quasipositivity of the lift, puts exchangeable braids into Stallings form.
+
+\begin{lemma}[{\cite[Lemma 4.2]{baldwin2025khovanov}}] \label{lemma:cinquefoil 4.2}
 Let $\beta$ be an exchangeable $n$-braid for some odd $n$. Suppose that the lift of the braid axis in the branched double cover $\Sigma(S^3, \hat{\beta}) \cong S^3$ is strongly quasipositive. Then $\beta$ is conjugate to a braid of the form
 \[
-\beta' = \sigma_{i_1j_1} \cdot \sigma_{i_2j_2} \cdot  \dots \cdot \sigma_{i_{n-1}j_{n-1}},
+\beta' = \sigma_{i_1j_1} \cdot \sigma_{i_2j_2} \cdots \sigma_{i_{n-1}j_{n-1}},
 \]
 where
 \[
-\sigma_{ij} = (\sigma_{j-1}\sigma_{j-2} \cdots \sigma_{i+1}) \cdot \sigma_i \cdot (\sigma_{j-1}\sigma_{j-2} \cdots \sigma_{i+1})-1
+\sigma_{ij} = (\sigma_{j-1}\sigma_{j-2} \cdots \sigma_{i+1}) \cdot \sigma_i \cdot (\sigma_{j-1}\sigma_{j-2} \cdots \sigma_{i+1})^{-1}
 \]
 for $1 \leq i < j \leq n$.
 \end{lemma}
 
-\begin{lemma}[\cite{baldwin2025khovanov} Lemma 4.3] \label{lemma:cinquefoil 4.3}
-    If $\beta$ is an exchangeable n-braid, then the closure of $\beta^k$ is a fibered link for all integers $k \geq 1$.
+The second lemma, which goes back to Goldsmith \cite{Goldsmith1975} (see also \cite{Morton1985}), gives a fiberedness obstruction to exchangeability. If $\beta$ is exchangeable, then the complement of $B$ is fibered by disks each meeting the axis $A$ transversely in $n$ points; in the $k$-fold cyclic cover of $S^3$ branched along $A$--again $S^3$, since $A$ is an unknot--these disks lift to Seifert surfaces fibering the complement of the preimage of $B$, which is the closure of $\beta^k$.
+
+\begin{lemma}[{\cite[Lemma 4.3]{baldwin2025khovanov}}] \label{lemma:cinquefoil 4.3}
+    If $\beta$ is an exchangeable $n$-braid, then the closure of $\beta^k$ is a fibered link for all integers $k \geq 1$.
 \end{lemma}
 
-\begin{proof}[proof of Theorem \ref{theorem:stallings 7-braids theorem}]
-We apply Lemma \ref{lemma:cinquefoil 4.2} in the case $n=7$. There are twenty-one generators $\sigma_{ij}$ with $1 \leq i < j \leq 7$. Up to conjugacy, $\beta$ is a product of six such generators, according to Lemma \ref{lemma:cinquefoil 4.2}, so there are 85,766,121 braids to check. We examine each of these 85,766,121 braids using Sage [Sag21]. We then can use a built-in functionality of Sage to determine whether any one of these braids are pseudo-Anosov. 
+The contrapositive is our tool: to rule out exchangeability of $\beta$, it suffices to exhibit a single $k$ for which the closure of $\beta^k$ is not fibered.
 
-Following \cite{baldwin2025khovanov} again, Since $K$ is the lift of the braid axis in the branched double cover $\Sigma(S^3, \hat{\beta})$, its Alexander polynomial $\Delta_K (t)$ is the characteristic polynomial of the reduced Burau representation at $t = -1$, which has the form
-\[
-\rho \colon B_5 \to GL_4(\mathbb{Z}[t, t^{-1}]) \xrightarrow{t \to -1} GL_4(\mathbb{Z})
-\]
-
-Thus, we can check for the braids $\beta$ for which for which 
-\[
-\Delta_K (t) =  t^3 - t^2 +t -1 +t^{-1} -t^{-2} + t^{-3}
-\]
-
-by computing for its Burau matrix evaluated at $t = -1$, and see if the characteristic polynomial of this matrix matches this desired one.
-
-Among the 85,766,121 Stallings 7-braids, we found 248,305 braids that satisfy these conditions. Many of these are in fact conjugate to one another, so we then check for duplicate conjugacy classes and only keep one from each class. We found that there are only 24 distinct conjugacy classes of braids among these.
-
-We now apply Lemma \ref{lemma:cinquefoil 4.3} to these 24 braids, by taking powers of them, computing their Alexander polynomials for the leading coefficient. If the leading coefficient of the Alexander polynomial of a braid power $\beta^k$ is 1, then we know $\beta^k$ is fibered, thus by Lemma \ref{lemma:cinquefoil 4.3} $\beta$ is an exchangeable 7-braid. 
-
-We found that all but two braids from the 24, a power of $k \leq 4$ is sufficient to make $\beta^k$ fibered. The two exceptional braids are:
-\begin{align*}
-\beta_1 = &\sigma_1\sigma_2\sigma_1\sigma_2^{-1}\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{-1}\sigma_5\\&\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5^{-1}\sigma_6\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1}\sigma_6^{-1}   
-\end{align*}
+The enumeration below produces two residual braids which we now name. Braid words here and throughout are read from left to right: a displayed word is the product of its letters in the order written, and matches the Tietze word printed by the code in Appendix \ref{appendix:computations}. The residual braids are
+\begin{align}
+\beta_1 = {}&\sigma_1\sigma_2\sigma_1\sigma_2^{-1}\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{-1}\sigma_5 \nonumber\\
+&\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5^{-1}\sigma_6\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1}\sigma_6^{-1} \label{equation:beta1}
+\end{align}
 and
-\begin{align*}
-\beta_2 = &\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1} \\
-&\sigma_4\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{-1}\sigma_5\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5^{-1}\sigma_6\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1}\sigma_6^{-1}
-\end{align*}
+\begin{align}
+\beta_2 = {}&\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1} \nonumber\\
+&\sigma_4\sigma_3\sigma_2\sigma_1\sigma_2^{-1}\sigma_3^{-1}\sigma_4^{-1}\sigma_5\sigma_4\sigma_3\sigma_2\sigma_3^{-1}\sigma_4^{-1}\sigma_5^{-1}\sigma_6\sigma_5\sigma_4\sigma_3\sigma_4^{-1}\sigma_5^{-1}\sigma_6^{-1} \label{equation:beta2}
+\end{align}
+(each a product of six of the band generators $\sigma_{ij}$ of Lemma \ref{lemma:cinquefoil 4.2}). The next two lemmas dispose of them by two different mechanisms.
 
-For these two braids, we wrote a script to continuously check for fiberedness of $\beta_i^k$, and after letting it run for more than 48 hours and checking up to around $k = 10000+$, we terminated the search.
-
+\begin{lemma}\label{lemma:beta2}
+The closure of $\beta_2^2$ is a knot of Seifert genus $3$ whose knot Floer homology over $\F$ has ranks
+\[
+(11,\ 35,\ 57,\ 65,\ 57,\ 35,\ 11)
+\]
+in Alexander gradings $-3, \dots, 3$, and vanishes in all other Alexander gradings; in particular its total rank is $271$ and its rank in the top Alexander grading is $11$. Consequently the closure of $\beta_2^2$ is not fibered, and $\beta_2$ is not exchangeable.
+\end{lemma}
+\begin{proof}
+The underlying permutation of $\beta_2$ is a $7$-cycle, so the closure of $\beta_2$ is connected, i.e., a knot. It is in fact an unknot: the Bennequin surface of a product of $k$ band generators on $n$ strands is built from $n$ parallel disks joined by $k$ bands, so it has Euler characteristic $n - k$, which for $\beta_2$ equals $7 - 6 = 1$, and a connected surface with one boundary component and Euler characteristic one is a disk. Since $\gcd(2,7) = 1$, the square of a $7$-cycle is again a $7$-cycle, so the closure of $\beta_2^2$ is likewise a knot---though, as the computation below shows, very far from an unknot. We compute its knot Floer homology directly from the $72$-crossing closed braid diagram determined by the word \eqref{equation:beta2} repeated twice, using Szab\'o's algorithm \cite{SzaboHFK} as implemented in SnapPy \cite{SnapPy}; the computation takes a few seconds and returns the ranks displayed above. (An independent run on an algorithmically simplified $61$-crossing diagram of the same knot returns identical values; see Appendix \ref{appendix:computations}.) Since the top nonzero Alexander grading is $3$, the closure has Seifert genus $3$ \cite{OS-genus}; since the rank in this grading is $11 \neq 1$, the closure is not fibered \cite{Ni2007}. By Lemma \ref{lemma:cinquefoil 4.3}, $\beta_2$ is not exchangeable.
 \end{proof}
-\section{The proof of Theorem \ref{theorem:main detection result}}
-\begin{proof}[proof of Theorem \ref{theorem:main detection result}]
-Let us assume for a contradiction that $K \neq T(2,7)$. Then Theorem \ref{the} implies that there
-exists a pseudo-Anosov 7-braid $\beta$ with unknotted closure B, such that $K$ is the lift of the
-braid axis $A$ in the branched double cover $\Sigma(S^3, B) \cong S^3$. In particular, $K$ is a doubly-periodic knot with unknotted quotient $A$ and axis $B$. Below,
-we prove that A is also braided with respect to $B$.
+
+\begin{remark}\label{remark:alexander blind}
+The graded Euler characteristic of the computation above shows that the Alexander polynomial of the closure of $\beta_2^2$ is
+\[
+t^{3} - t^{2} + t - 1 + t^{-1} - t^{-2} + t^{-3},
+\]
+i.e., \emph{equal to} $\Delta_{T(2,7)}$--in particular monic--even though the knot is not fibered and has knot Floer homology of total rank $271$. The closure of $\beta_2^4$ has monic Alexander polynomial as well, which is how $\beta_2$ survives the enumeration in the proof below. Thus the monicity test of \cite{baldwin2025khovanov} does not detect the non-exchangeability of $\beta_2$, and at $k = 2$ the Alexander polynomial is not merely monic but indistinguishable from that of $T(2,7)$: finer information is needed, and knot Floer homology provides it. We remark also that the closures of $\beta_1^k$ for $k = 2, 3, 4$ are all fibered (each has rank one in its top Alexander grading), so this mechanism is genuinely unavailable for $\beta_1$, which is why the next lemma proceeds differently.
+\end{remark}
+
+\begin{lemma}\label{lemma:beta1 lift}
+Let $K_1 \subset \Sigma(S^3, \hat{\beta}_1) \cong S^3$ be the lift of the braid axis of $\beta_1$. Then $\HFK(K_1;\F)$ has ranks
+\[
+(1,\ 1,\ 3,\ 7,\ 3,\ 1,\ 1)
+\]
+in Alexander gradings $-3, \dots, 3$, and vanishes in all other Alexander gradings; in particular its total rank is $17$. Consequently
+\[
+\HFK(K_1;\F) \not\cong \HFK(T(2,7);\F),
+\]
+since the latter has total rank $7$.
+\end{lemma}
+\begin{proof}
+The closure $\hat{\beta}_1$ is an unknot, by the Euler characteristic argument in the proof of Lemma \ref{lemma:beta2}: the underlying permutation of $\beta_1$ is a $7$-cycle, and $\beta_1$ is a product of six bands on seven strands. Hence $\Sigma(S^3,\hat{\beta}_1) \cong S^3$, and $K_1$ is a knot since $\mathrm{lk}(A, \hat{\beta}_1) = 7$ is odd. We realize the exterior of $K_1$ as follows. Let $N$ denote the complement of $\hat{\beta}_1 \cup A$ in $S^3$, triangulated by SnapPy \cite{SnapPy} from the braid word \eqref{equation:beta1}. Filling the cusp of $\hat{\beta}_1$ with slope $(2,0)$ produces the $\mathbb{Z}/2$-orbifold whose double covers correspond to the branched double covers of $S^3 \setminus A$ branched along $\hat{\beta}_1$; among its connected double covers, exactly one has first homology $\mathbb{Z}$, namely the exterior of $K_1 \subset \Sigma(S^3,\hat{\beta}_1) \cong S^3$, and we pass to that cover. From this triangulated exterior, the algorithm of Dunfield--Obeidin--Rudd \cite{DunfieldObeidinRudd}, implemented in SnapPy as \texttt{exterior\_to\_link}, produces a planar diagram of $K_1$; the algorithm is proved correct by its authors, its randomized components affecting only the size of the resulting diagram. In our run it produced a $17$-crossing diagram, whose DT code we record in Appendix \ref{appendix:computations}, and from which any reader can independently verify all claims below in seconds. Computing knot Floer homology from this diagram with Szab\'o's algorithm \cite{SzaboHFK, SnapPy} yields the displayed Alexander-graded ranks, of total rank $17$.
+
+Three consistency checks tie this computation to $\beta_1$. First, the computation reports that $K_1$ is fibered of genus three, as it must be: $K_1$ is by construction the binding of an open book whose page is the genus-three double cover of the disk branched over seven points. Second, the graded Euler characteristic of the computed homology equals
+$t^{3} - t^{2} + t - 1 + t^{-1} - t^{-2} + t^{-3}$,
+which agrees with the characteristic polynomial at $t = -1$ of the reduced Burau matrix of $\beta_1$, as it must by \cite[Proposition 2.1]{GambaudoGhys2005}. Third, the reconstruction determines the exterior of $K_1$ but not an orientation of the ambient sphere, so the resulting diagram could a priori represent the mirror of $K_1$; since mirroring negates the Alexander grading, the multiset of Alexander-graded ranks and the total rank are unchanged, and the conclusion is unaffected either way. Since $17 \neq 7$, the lemma follows.
 \end{proof}
 
+\begin{remark}\label{remark:v1 strategy}
+Our treatment of $\beta_1$ follows the strategy of the initial arXiv version of \cite{baldwin2025khovanov} (arXiv:2105.12102v1), in which the residual $5$-braids were handled by identifying the lift of the braid axis explicitly and computing its knot Floer homology; the branched cover construction above, and its implementation in Appendix \ref{appendix:computations}, are adapted from the Sage session presented there.
+\end{remark}
 
+\begin{proof}[Proof of Theorem \ref{theorem:stallings 7-braids theorem}]
+Suppose, for a contradiction, that $\beta$ is exchangeable. By Lemma \ref{lemma:hfk basic properties}, the lift $K$ is strongly quasipositive with
+\[
+\Delta_K(t) = t^3 - t^2 + t - 1 + t^{-1} - t^{-2} + t^{-3},
+\]
+so Lemma \ref{lemma:cinquefoil 4.2} applies: $\beta$ is conjugate to a product of six of the band generators $\sigma_{ij}$, $1 \leq i < j \leq 7$. There are $\binom{7}{2} = 21$ such generators and hence $21^6 = 85{,}766{,}121$ products to consider. We examine all of them in Sage \cite{SageMath}; the code appears in Appendix \ref{appendix:computations}.
 
-\section{Future Works}
+Each property we filter on is invariant under conjugation, so it suffices to find the products satisfying all of the following, and then $\beta$ must be conjugate to one of them. First, the closure must be a knot; since the Bennequin surface of a product of six bands on seven strands has Euler characteristic $7 - 6 = 1$, a connected closure is automatically an unknot, matching the hypothesis on $\beta$. Second, the product must be pseudo-Anosov, which we test with Sage's built-in implementation. Third, since $K$ is the lift of the braid axis in $\Sigma(S^3, \hat{\beta})$, its Alexander polynomial is the characteristic polynomial of the reduced Burau representation
+\[
+\rho \colon B_7 \to GL_6(\mathbb{Z}[t, t^{-1}]) \xrightarrow{\ t = -1\ } GL_6(\mathbb{Z})
+\]
+evaluated at $t = -1$ \cite[Proposition 2.1]{GambaudoGhys2005}; we therefore require this characteristic polynomial to equal $t^6 - t^5 + t^4 - t^3 + t^2 - t + 1$, the normalization of $\Delta_K$.
+
+Exactly $248{,}304$ of the $85{,}766{,}121$ products satisfy these three conditions. Testing conjugacy in Sage, they fall into $23$ conjugacy classes of pseudo-Anosov braids; fix representatives $\gamma_1, \dots, \gamma_{23}$. So $\beta$ is conjugate to some $\gamma_i$, and it suffices to show that no $\gamma_i$ is exchangeable--except that for $\gamma_i = \beta_1$ the contradiction will come instead from the knot Floer hypothesis.
+
+For $21$ of the $23$ representatives, the Alexander polynomial of the closure of $\gamma_i^4$ is not monic. A fibered link has monic Alexander polynomial, so for these $\gamma_i$ the closure of $\gamma_i^4$ is not fibered, and Lemma \ref{lemma:cinquefoil 4.3} shows $\gamma_i$ is not exchangeable. The two remaining representatives are the braids $\beta_1$ and $\beta_2$ of \eqref{equation:beta1} and \eqref{equation:beta2}. By Lemma \ref{lemma:beta2}, $\beta_2$ is not exchangeable. Finally, if $\beta$ were conjugate to $\beta_1$, then $K$ would be the lift $K_1$ of the axis of $\beta_1$ (the lift depends only on the conjugacy class of the braid), and Lemma \ref{lemma:beta1 lift} would give $\HFK(K;\F) \not\cong \HFK(T(2,7);\F)$, contrary to hypothesis. In every case we have a contradiction, so $\beta$ is not exchangeable.
+\end{proof}
+
+\section{The proof of Theorem \ref{theorem:main detection result}}\label{section:proof of main theorem}
+
+\begin{proof}[Proof of Theorem \ref{theorem:main detection result}]
+Suppose $K$ satisfies the hypotheses of Theorem \ref{theorem:main detection result}, and assume for a contradiction that $K \neq T(2,7)$. By Theorem \ref{theorem:HFK braid}, there exists a pseudo-Anosov $7$-braid $\beta$ with unknotted closure $B$ and braid axis $A$ such that $K$ is the lift of $A$ in the branched double cover $\Sigma(S^3, B) \cong S^3$. In particular, $K$ is a doubly-periodic knot with quotient the unknot $A$, viewed in the solid torus $S^3 \setminus N(B)$, and $\mathrm{lk}(A,B) = 7$. We will prove that $A$ is braided with respect to $B$; granting this, $A$ and $B$ are mutually braided unknots, so $\beta$ is exchangeable, and since $\HFK(K;\F) \cong \HFK(T(2,7);\F)$ this contradicts Theorem \ref{theorem:stallings 7-braids theorem}. The contradiction forces $K = T(2,7)$.
+
+It remains to prove that $A$ is braided with respect to $B$; here, and only here, we use the Khovanov hypothesis. The argument below is that of \cite[proof of Theorem 1.1]{baldwin2025khovanov}, with the dimension bound $10$ replaced by $14$; we spell it out because the dimension count is exactly what pins down $k_{\max} = 7$. The annular Khovanov homology $\AKh(A;\F)$ below is taken with respect to the embedding $A \subset S^1 \times D^2 = S^3 \setminus N(B)$, and we write $\AKh(A, i)$ for its summand in annular grading $i$. Since $\mathrm{lk}(A,B) = 7$ is odd, this homology is supported in odd annular gradings.
+
+Since $K$ is a doubly-periodic knot with annular quotient $A$, the localization theorem of Stoffregen--Zhang \cite{StoffregenZhang2018}, proved via the Khovanov stable homotopy type of Lipshitz--Sarkar \cite{LipshitzSarkar2014}, gives a Smith-type inequality
+\begin{equation}\label{equation:smith inequality}
+\dim_\F \Kh(K;\F) \geq \dim_\F \AKh(A;\F).
+\end{equation}
+It is for this inequality that we work with coefficients in $\F = \mathbb{Z}/2\mathbb{Z}$ throughout. Over $\F$, unreduced and reduced Khovanov homology are related by $\Kh(K;\F) \cong \Khr(K;\F) \otimes \F^2$, so the Khovanov hypothesis gives
+\[
+\dim_\F \Kh(K;\F) = 2 \cdot 7 = 14,
+\]
+whence $\dim_\F \AKh(A;\F) \leq 14$ by \eqref{equation:smith inequality}, and therefore
+\begin{equation}\label{equation:complex bound}
+\dim_\mathbb{C} \AKh(A;\mathbb{C}) \leq 14
+\end{equation}
+by the universal coefficient theorem.
+
+By a theorem of Xie \cite[Theorem 5.16]{Xie2021},
+% TODO: verify the theorem numbers cited from [Xie2021] and [XieZhang2019]
+% against the published versions.
+there is a spectral sequence from $\AKh(A;\mathbb{C})$ converging to the annular instanton Floer homology $\AHI(A;\mathbb{C})$ which respects the annular grading; in particular,
+\[
+\dim_\mathbb{C} \AKh(A, i;\mathbb{C}) \geq \dim_\mathbb{C} \AHI(A, i;\mathbb{C}) \quad \text{for all } i.
+\]
+Since $\mathrm{lk}(A,B) = 7$, we have $\AHI(A, k;\mathbb{C}) \neq 0$ for some odd $k \geq 7$ by \cite[Theorem 1.6]{XieZhang2019}, and hence $\AKh(A, k;\mathbb{C}) \neq 0$ for some odd $k \geq 7$. Let $k_{\max} \geq 7$ be the largest such $k$, and set $d = \dim_\mathbb{C} \AKh(A, k_{\max};\mathbb{C})$.
+
+Grigsby--Licata--Wehrli \cite{GLW2018} equip $\AKh(A;\mathbb{C})$ with an action of $\mathfrak{sl}_2(\mathbb{C})$ for which the annular grading is the weight-space grading. By the representation theory of $\mathfrak{sl}_2(\mathbb{C})$, the weight-space dimensions are symmetric and unimodal:
+\[
+\dim \AKh(A, i;\mathbb{C}) = \dim \AKh(A, -i;\mathbb{C}),
+\qquad
+\dim \AKh(A, 1;\mathbb{C}) \geq \dim \AKh(A, 3;\mathbb{C}) \geq \cdots.
+\]
+Consequently each of the $k_{\max} + 1$ annular gradings
+\[
+-k_{\max},\ -k_{\max}+2,\ \dots,\ k_{\max}-2,\ k_{\max}
+\]
+supports a summand of dimension at least $d$, so
+\[
+8d \leq (k_{\max} + 1)\, d \leq \dim_\mathbb{C} \AKh(A;\mathbb{C}) \leq 14,
+\]
+using $k_{\max} \geq 7$ and \eqref{equation:complex bound}. This forces $d = 1$, and then $k_{\max} + 1 \leq 14$, i.e., $7 \leq k_{\max} \leq 13$.
+
+Since $\dim_\mathbb{C} \AKh(A, k_{\max};\mathbb{C}) = 1$ and $\AKh(A, i;\mathbb{C}) = 0$ for $i > k_{\max}$, Theorem 1.3 of \cite{XieZhang2019} applies: the annular link $A \subset S^1 \times D^2$ is isotopic in the solid torus to a closed $k_{\max}$-braid. A closed $k_{\max}$-braid in $S^3 \setminus N(B)$ has linking number $k_{\max}$ with $B$; since $\mathrm{lk}(A,B) = 7$, we conclude $k_{\max} = 7$ and that $A$ is braided with respect to $B$, as claimed. As explained above, this completes the proof.
+\end{proof}
+
+\section{Future directions}
+
+We close with two directions suggested by this work. First, one may ask whether the knot Floer hypothesis can be removed in favor of a purely Khovanov-theoretic statement, as in \cite{baldwin2025khovanov}. By Remark \ref{remark:52}, the natural candidate hypothesis is that $\Khr(K;\F)$ is $7$-dimensional and supported in $\delta$-grading exactly $3$; the question is whether Dowlin's spectral sequence \cite{Dowlin2018} then forces $\HFK(K) \cong \HFK(T(2,7))$.
+
+Second, the two-mechanism ending of Section \ref{section:exchangeable} raises a structural question: for which powers $k$ and which Stallings braids can the closure of $\beta^k$ have monic--or even torus-knot--Alexander polynomial while failing to fiber? Remark \ref{remark:alexander blind} shows this happens already for $7$-braids with $k = 2$, and it would be interesting to understand this phenomenon systematically, since it governs the computational cost of pushing the present method to higher genus.
 
 \appendix
 
-\section{Computational Details and Code}
-The following function in Sage outputs all 7-braids $\sigma_{ij}$ as described in Lemma \ref{lemma:cinquefoil 4.2}, i.e. all elementary generators of Stallings 7-braids with exponent:
+\section{Computational details}\label{appendix:computations}
 
-\begin{lstlisting}[caption={A function in Sage that outputs all generators of Stallings 7-braids}, label={lst:elembraids}]
+This appendix records the computations used in Section \ref{section:exchangeable} in enough detail to reproduce every number in this paper. The enumeration was carried out in SageMath \cite{SageMath}; the knot Floer homology computations use Szab\'o's algorithm \cite{SzaboHFK} as packaged in SnapPy and its \texttt{spherogram} component \cite{SnapPy} (SnapPy version 3.3.2, \texttt{knot-floer-homology} version 1.2.2).
+% TODO: record the SageMath version used for the enumeration.
+
+The Sage code in Listings \ref{lst:elembraids}--\ref{lst:checkstallings} is adapted, with the evident modifications from five strands to seven, from code written by Baldwin, Hu, and Sivek to accompany \cite{baldwin2025khovanov}; the branched double cover construction in Listing \ref{lst:beta1} likewise follows the Sage session presented in \S 4 of the initial arXiv version of that paper (arXiv:2105.12102v1). We are grateful to the authors for making their code available.
+
+\subsection{The enumeration}
+The following function in Sage outputs the $21$ band generators $\sigma_{ij}$, $1 \leq i < j \leq 7$, of Lemma \ref{lemma:cinquefoil 4.2}:
+
+\begin{lstlisting}[caption={A function in Sage that outputs all band generators of Stallings 7-braids with exponent $+1$}, label={lst:elembraids}]
 def elembraids(n=7,positive=True):
   ## Return a tuple of the elementary braids on n strands.
   BG = BraidGroup(n)
@@ -495,10 +485,9 @@ def elembraids(n=7,positive=True):
   return tuple(eblist)
 \end{lstlisting}
 
+The following function generates all $21^6$ products of six band generators and keeps those whose closure is a knot (hence an unknot, as explained in the proof of Theorem \ref{theorem:stallings 7-braids theorem}), which are pseudo-Anosov, and whose reduced Burau matrix at $t=-1$ has characteristic polynomial $t^6 - t^5 + t^4 - t^3 + t^2 - t + 1$.
 
-The following function takes all of the generators that elembraids outputs, generates all of the Stallings 7-braids $\beta'$ (with exponent 1). It then goes through these braids and only keeps the ones whose closure is the unknot, is pseudo-Anosov, and that for which the characteristic polynomial of the Burau matrix at $t=-1$ is $t^3 - t^2 +t -1 +t^{-1} -t^{-2} + t^{-3}$. 
-
-\begin{lstlisting}[caption={A function in Sage that outputs all candidate Stallings 7-braids $\beta$}, label={lst:stallings}]
+\begin{lstlisting}[caption={A function in Sage that outputs all candidate Stallings 7-braids}, label={lst:stallings}]
 def stallings(n=7,positive=True,verbose=False):
   eblist = elembraids(n,positive)
   answers = []
@@ -518,9 +507,9 @@ def stallings(n=7,positive=True,verbose=False):
   return answers
 \end{lstlisting}
 
-The function  \lstinline{stallings} found 248,305 candidate Stallings 7-braids. Now we will use the following function to further reduce this number:
+The function \lstinline{stallings} found $248{,}304$ candidate braids. The following function reduces this list to one representative per conjugacy class and applies the fourth-power Alexander polynomial test of \cite{baldwin2025khovanov}.
 
-\begin{lstlisting}
+\begin{lstlisting}[caption={The driver: conjugacy reduction and the fourth-power Alexander test}, label={lst:checkstallings}]
 def check_stallings_braids(verbose=True):
 
 
@@ -560,31 +549,55 @@ def check_stallings_braids(verbose=True):
   
 print(check_stallings_braids())
 \end{lstlisting}
-% \bibliographystyle{amsplain}
-% \begin{thebibliography}{10}
 
-% % \bibitem {A} T. Aoki, \textit{Calcul exponentiel des op\'erateurs
-% % microdifferentiels d'ordre infini.} I, Ann. Inst. Fourier (Grenoble)
-% % \textbf{33} (1983), 227--250.
+Two remarks on the reported counts. The script seeds its list of conjugacy class representatives with the braid $\sigma_6\sigma_5\sigma_4\sigma_3\sigma_2\sigma_1$, whose axis lifts to $T(2,7)$ itself; this braid is periodic rather than pseudo-Anosov, so it is not conjugate to any of the $248{,}304$ candidates, and the ``$24$ distinct conjugacy classes'' reported by the script therefore comprise the seed together with the $23$ pseudo-Anosov classes referred to in the proof of Theorem \ref{theorem:stallings 7-braids theorem}. Likewise the script's loop counter runs one past the end of the candidate list, so its final status line reports $248{,}305$; the number of candidates is $248{,}304$. The fourth-power test then flags exactly two of the $23$ classes--the braids $\beta_1$ and $\beta_2$ of \eqref{equation:beta1} and \eqref{equation:beta2}, printed by the script as Tietze words--and eliminates the other $21$.
 
-% % \bibitem {B} R. Brown, \textit{On a conjecture of Dirichlet},
-% % Amer. Math. Soc., Providence, RI, 1993.
+\subsection{The computation for $\beta_2$}
+The computation proving Lemma \ref{lemma:beta2} takes as input only the braid word \eqref{equation:beta2}; no diagram manipulation or randomized simplification is involved. The following complete session reproduces it.
 
-% % \bibitem {D} R. A. DeVore, \textit{Approximation of functions},
-% % Proc. Sympos. Appl. Math., vol. 36,
-% % Amer. Math. Soc., Providence, RI, 1986, pp. 34--56.
+\begin{lstlisting}[caption={Verifying that the closure of $\beta_2^2$ is not fibered}, label={lst:beta2}]
+from snappy import Link
+beta2 = [3,2,1,-2,-3,4,3,2,-3,-4,5,4,3,-4,-5,4,3,2,1,-2,-3,-4,
+         5,4,3,2,-3,-4,-5,6,5,4,3,-4,-5,-6]
+L = Link(braid_closure=beta2*2)   # 72-crossing closed braid diagram
+h = L.knot_floer_homology()
+# h['fibered']       == False
+# h['seifert_genus'] == 3
+# h['total_rank']    == 271
+# ranks by Alexander grading -3..3: (11, 35, 57, 65, 57, 35, 11)
+\end{lstlisting}
 
-% \bibitem{BHS} J. A. Baldwin, Y. Hu, S. Sivek, \textit{Khovanov homology and the cinquefoil.} J. Eur. Math. Soc. \textbf{27} (2025), no. 6, pp. 2443--2465.
+As a check, applying \texttt{L.simplify(mode='global')} first reduces the diagram to $61$ crossings, and the computation returns identical invariants. For calibration of conventions, the same pipeline applied to $\beta_1$ and $\beta_2$ themselves (first powers) returns the unknot in both cases, as it must.
 
-% \end{thebibliography}
+\subsection{The computation for $\beta_1$}
+The construction proving Lemma \ref{lemma:beta1 lift} is reproduced by the following session.
 
-% \bibliographystyle{amsplain}  % Choose a style
-% \bibliography{refs}         % Don't include .bib extension
+\begin{lstlisting}[caption={Computing the knot Floer homology of the lift $K_1$ of the axis of $\beta_1$}, label={lst:beta1}]
+from snappy import Manifold
+beta1 = [1,2,1,-2,3,2,1,-2,-3,4,3,2,1,-2,-3,-4,5,4,3,2,-3,-4,-5,
+         6,5,4,3,-4,-5,-6]
+M = Manifold('Braid%s(2,0)(0,0)' % beta1)   # (2,0)-filled closure cusp
+G = [C for C in M.covers(2)
+     if C.homology().elementary_divisors() == [0]][0]   # H_1 = Z cover
+L = G.filled_triangulation().exterior_to_link()
+h = L.knot_floer_homology()
+# h['total_rank'] == 17
+\end{lstlisting}
+
+The diagram produced by \texttt{exterior\_to\_link} in our run has $17$ crossings, with DT code
+\[
+(-18,\ 12,\ 22,\ 32,\ 16,\ -26,\ 28,\ -34,\ 10,\ -14,\ -30,\ 6,\ -8,\ 2,\ -20,\ -4,\ 24).
+\]
+Since the randomized components of the reconstruction affect only the size of the output diagram, a reader who wishes to bypass the cover construction entirely may verify Lemma \ref{lemma:beta1 lift} directly from this DT code. The full bigraded ranks of $\HFK(K_1;\F)$, as computed from this diagram (Maslov gradings depend on the chirality convention of the reconstruction; Alexander-graded ranks do not), are
+\[
+\begin{array}{c|cccccccccc}
+(a,m) & (-3,0) & (-2,1) & (-1,0) & (-1,1) & (0,1) & (0,2) & (1,2) & (1,3) & (2,5) & (3,6) \\
+\hline
+\rank & 1 & 1 & 2 & 1 & 4 & 3 & 2 & 1 & 1 & 1
+\end{array}
+\]
+with graded Euler characteristic $t^{3} - t^{2} + t - 1 + t^{-1} - t^{-2} + t^{-3}$, in agreement with the reduced Burau computation for $\beta_1$, as required by \cite[Proposition 2.1]{GambaudoGhys2005}. The Alexander-graded totals are $(1,1,3,7,3,1,1)$ in gradings $-3,\dots,3$, as stated in Lemma \ref{lemma:beta1 lift}. For comparison with Remark \ref{remark:alexander blind}: the closures of $\beta_1^k$ for $k = 2,3,4$ have knot Floer homology of top-Alexander rank one (computed by the same method from the closed braid diagrams), so all three are fibered, and the fiberedness obstruction of Lemma \ref{lemma:beta2} indeed cannot apply to $\beta_1$.
 
 \printbibliography
 
 \end{document}
-
-%------------------------------------------------------------------------------
-% End of journal.tex
-%------------------------------------------------------------------------------
